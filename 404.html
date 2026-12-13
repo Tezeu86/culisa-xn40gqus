@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1012" />
+    <script>
+      // No flash: put the saved theme on <html> before the first paint (src/shell/theme.ts takes over afterwards).
+      // 'culisa.theme' = system | dark | light; ?theme= in the URL wins for this copy of the app.
+      // The same for the accent candidate (src/shell/accent.ts): ?accent= or 'culisa.accent.v2'; orange = no attribute.
+      ;(function () {
+        var p = null
+        try {
+          p = new URLSearchParams(location.search).get('theme')
+        } catch (e) {}
+        if (p !== 'dark' && p !== 'light' && p !== 'system') {
+          try {
+            p = localStorage.getItem('culisa.theme')
+          } catch (e) {}
+        }
+        var t = p === 'dark' || p === 'light' ? p : window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.setAttribute('data-theme', t)
+        var m = document.querySelector('meta[name="theme-color"]')
+        if (m) m.setAttribute('content', t === 'light' ? '#e4eaf1' : '#0f1012')
+        try {
+          var re = /^(orange|violet|electric|rose|gold|teal)$/
+          var a = new URLSearchParams(location.search).get('accent')
+          if (!re.test(a || '')) a = localStorage.getItem('culisa.accent.v2') // ACCENT_KEY in src/shell/accent.ts
+          if (re.test(a || '') && a !== 'orange') document.documentElement.setAttribute('data-accent', a)
+        } catch (e) {}
+        try {
+          // the background look (src/shell/look.ts): ?look=, else 'culisa.look.v2', else the theme's default; 0 = no attribute
+          // the defaults per theme - keep in step with DEFAULT_LOOK_LIGHT / DEFAULT_LOOK_DARK in src/shell/look.ts
+          var LOOK_LIGHT = '1', LOOK_DARK = '1'
+          var k = new URLSearchParams(location.search).get('look')
+          if (!/^[0-2]$/.test(k || '')) k = localStorage.getItem('culisa.look.v2') // LOOK_KEY in src/shell/look.ts
+          if (!/^[0-2]$/.test(k || '')) k = t === 'light' ? LOOK_LIGHT : LOOK_DARK
+          if (/^[1-2]$/.test(k || '')) document.documentElement.setAttribute('data-look', k)
+        } catch (e) {}
+        try {
+          var l = localStorage.getItem('scena.lang')
+          if (l === 'ro' || l === 'en' || l === '"ro"' || l === '"en"') document.documentElement.lang = l.replace(/"/g, '')
+        } catch (e) {}
+      })()
+    </script>
+    <meta name="description" content="Culisa - book artists, set the stage." />
+    <link rel="manifest" href="/culisa-xn40gqus/manifest.webmanifest" />
+    <!-- the brand mark: a real photo of a C built from lighting truss (design v2, option A) -->
+    <link rel="icon" href="/culisa-xn40gqus/img/brand/sunset/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="/culisa-xn40gqus/img/brand/sunset/favicon-64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/culisa-xn40gqus/img/brand/sunset/apple-touch-icon.png" />
+    <title>Culisa - book the artist, set the stage</title>
+    <script type="module" crossorigin src="/culisa-xn40gqus/assets/app-KK3T-fDx.js"></script>
+    <link rel="modulepreload" crossorigin href="/culisa-xn40gqus/assets/x-CZXK1Xml.js">
+    <link rel="stylesheet" crossorigin href="/culisa-xn40gqus/assets/x-D4AchZgp.css">
+    <link rel="stylesheet" crossorigin href="/culisa-xn40gqus/assets/app-BuBOat4I.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register("/culisa-xn40gqus/sw.js", { scope: "/culisa-xn40gqus/" }).catch(function () {})
+  })
+}</script>
+  </body>
+</html>
